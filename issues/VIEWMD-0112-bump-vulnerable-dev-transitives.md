@@ -51,6 +51,15 @@ Upgrade the four dev-only transitive packages that `pip-audit` flags (`urllib3`,
 6. MUST NOT touch the stale `.venv` editable metadata (viewmd 1.29.0 vs 1.54.2) beyond whatever
    the reinstall naturally does; it is not a dependency problem.
 
+## Outcome
+
+Investigation at start: a fresh worktree `.venv` (VIEWMD-0112's own bootstrap) already resolves
+to fixed versions and `./run-tests.sh` is green, including `pip-audit`. The 45 findings came only
+from the long-lived main-checkout `.venv`, whose transitives had never been refreshed. Maintainer
+chose to fix the environment, not add pins (requirement 5): no `pyproject.toml` change. The main
+`.venv` was brought to certifi 2026.11.20, filelock 4.3.3, msgpack 1.2.4, urllib3 2.8.0;
+`pip-audit` and `pip check` are clean; `rich` and `wcwidth` unchanged.
+
 ## Non-goals
 
 - The `wcwidth` 0.8.2 to 0.9.x bump (needs byte-pinned fixture verification; separate issue).
@@ -78,4 +87,5 @@ Upgrade the four dev-only transitive packages that `pip-audit` flags (`urllib3`,
 
 ## Peer review
 
-Left blank until implemented.
+- **peer-reviewer** (agent), 2026-12-06: APPROVED, no issues found; main-checkout `.venv` and the worktree both pass pip-audit and `./run-tests.sh` (1283 tests), the four packages are at or above the fixed versions, `pyproject.toml` is unchanged, and the no-pins choice for requirement 5 is justified by the passing fresh worktree venv.
+- **George Moses** (maintainer), 2026-12-06: approved after seeing the reviewer's findings; said "yes, commit and close this out" (chose option 1: fix the stale environment, no new pins).
