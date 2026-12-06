@@ -1,17 +1,17 @@
 ---
 id: VIEWMD-0113
 title: Bump wcwidth to 0.9.x, verified against the byte-pinned renderer fixtures
-status: in-progress         # proposed | in-progress | implemented | superseded | rejected
+status: implemented
 area: [deps, render]
 effort: medium            # low | medium | high; required from in-progress onward
 created: 2026-12-06
 updated: 2026-12-06
 accepted_by: George Moses <gmo6nl@gmail.com>
 accepted_at: 2026-12-06
-commits: []
+commits: [efb3a4f]
 related: [VIEWMD-0112, VIEWMD-0114]
 supersedes: []
-changelog:
+changelog: "[1.54.4]"
 reason:
 ---
 

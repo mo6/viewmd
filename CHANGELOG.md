@@ -4,6 +4,10 @@ All notable changes to viewmd, newest first. Dates are the release date.
 
 Ordinary semver (`MAJOR.MINOR.PATCH`).
 
+## [1.54.4] — 2026-12-06
+
+- **Verify `wcwidth` 0.9.x against the renderer, no code change** (VIEWMD-0113, story): `wcwidth` 0.8.2 to 0.9.6 changes the width of only 1027 of ~1.1M codepoints (newer emoji and Tangut/Khitan ideographs become double-width; newly assigned combining marks become zero-width), none in common text. Every byte-pinned fixture passes unchanged on 0.9.6, and widths of 17 probe sequences (ZWJ, flags, variation selectors, CJK, combining marks, box drawing) are identical, so the `wcwidth>=0.2` floor stays and no cap was needed. Older `wcwidth` installs simply keep the older width table.
+
 ## [1.54.3] — 2026-12-06
 
 - **Clear `pip-audit`'s 45 findings by refreshing the stale dev environment** (VIEWMD-0112, bug): the failures were all in dev-only transitives (`filelock`, `urllib3`, `msgpack`, `certifi`) of the long-lived main-checkout `.venv`; a fresh install already resolves to fixed versions, so no pins were added and no runtime code changed. Those four packages were upgraded in place and `./run-tests.sh` is green again.
