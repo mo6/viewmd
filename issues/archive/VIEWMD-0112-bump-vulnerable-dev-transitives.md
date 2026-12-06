@@ -1,17 +1,17 @@
 ---
 id: VIEWMD-0112
 title: Bump vulnerable dev transitives so pip-audit passes
-status: in-progress         # proposed | in-progress | implemented | superseded | rejected
+status: implemented
 area: [tools, deps]
 effort: low               # low | medium | high; required from in-progress onward
 created: 2026-12-06
 updated: 2026-12-06
 accepted_by: George Moses <gmo6nl@gmail.com>
 accepted_at: 2026-12-06
-commits: []
+commits: [0aefcb1]
 related: []
 supersedes: []
-changelog:
+changelog: "[1.54.3]"
 reason:
 ---
 

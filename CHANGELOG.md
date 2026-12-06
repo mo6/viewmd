@@ -4,6 +4,10 @@ All notable changes to viewmd, newest first. Dates are the release date.
 
 Ordinary semver (`MAJOR.MINOR.PATCH`).
 
+## [1.54.3] — 2026-12-06
+
+- **Clear `pip-audit`'s 45 findings by refreshing the stale dev environment** (VIEWMD-0112, bug): the failures were all in dev-only transitives (`filelock`, `urllib3`, `msgpack`, `certifi`) of the long-lived main-checkout `.venv`; a fresh install already resolves to fixed versions, so no pins were added and no runtime code changed. Those four packages were upgraded in place and `./run-tests.sh` is green again.
+
 ## [1.54.2] — 2026-08-26
 
 - **Record VIEWMD-0110's key finding in `AGENTS.md`** (VIEWMD-0111, docs): documents the lesson from the `worktree add` `install_hooks.sh` path bug — a hardcoded relative path in a maintainer-tooling script can silently drift from where the referenced file actually lives, and the failure can masquerade as a full command crash rather than a specific fixable typo.
