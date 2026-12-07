@@ -63,6 +63,23 @@ renders, so they are the only ones that can plausibly change user-visible output
    API; routine bumps alone MUST NOT add pins.
 6. MUST NOT touch `wcwidth` or `rich` versions.
 
+## Outcome
+
+Findings (2026-12-07). No code, config or `pyproject.toml` change was needed.
+
+- A fresh worktree `.venv` already resolves every package in the table above at its latest
+  version (e.g. ruff 0.17.6, pytest 9.2.0, markdown-it-py 4.3.0, Pygments 2.21.0), with `rich`
+  15.0.0 and `wcwidth` 0.9.6 unchanged. `./run-tests.sh` is green on it: 1283 tests, ruff, and
+  pip-audit.
+- Req 3: ruff 0.17.6 reports no new findings, so there was nothing to fix or configure and no
+  rule was disabled. Req 4: the renderer fixtures pass unchanged on markdown-it-py 4.3.0 and
+  Pygments 2.21.0.
+- Only the long-lived main-checkout `.venv` was behind. The 17 packages in the table were
+  upgraded in place by name (`rich` and `wcwidth` untouched); afterwards `pip list --outdated`
+  is empty, `pip check` is clean, and `./run-tests.sh` is green there too (req 1-2, 6).
+- Req 5: no direct-dependency floor changed; `pyproject.toml` has an empty diff.
+- Not done: release notes for the bumped packages were not read; conclusions rest on the gate.
+
 ## Non-goals
 
 - `wcwidth` (VIEWMD-0113) and the security fixes (VIEWMD-0112, done).
@@ -84,4 +101,5 @@ renders, so they are the only ones that can plausibly change user-visible output
 
 ## Peer review
 
-Left blank until implemented.
+- **peer-reviewer** (agent), 2026-12-07: APPROVED, no issues found; gate reproduced green (1283 tests, ruff, pip-audit), all 17 packages current in the worktree and main venvs, pyproject.toml and fixtures unchanged, rich/wcwidth untouched; unread release notes are honestly disclosed.
+- **George Moses** (maintainer), 2026-12-07: approved after seeing the reviewer's findings; said "yes, commit and close this out".
