@@ -1,17 +1,17 @@
 ---
 id: VIEWMD-0114
 title: Routine minor/patch dependency bumps (dev tooling and transitives)
-status: in-progress         # proposed | in-progress | implemented | superseded | rejected
+status: implemented
 area: [deps, tools]
 effort: low               # low | medium | high; required from in-progress onward
 created: 2026-12-06
 updated: 2026-12-06
 accepted_by: George Moses <gmo6nl@gmail.com>
 accepted_at: 2026-12-06
-commits: []
+commits: [9ff59c2]
 related: [VIEWMD-0112, VIEWMD-0113]
 supersedes: []
-changelog:
+changelog: "[1.54.5]"
 reason:
 ---
 
